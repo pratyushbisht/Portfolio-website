@@ -381,3 +381,25 @@
     transition: none;
   }
 }
+
+/* No 3D available: the cover fills the space where the ring would be. */
+.ring-stage.is-flat .ring-cover {
+  display: block;
+  width: min(50vw, (100svh - 400px) * 1.9);
+}
+@media (max-width: 1023.98px) {
+  .ring-stage.is-flat .ring-cover {
+    left: var(--edge);
+    width: auto;
+  }
+}
+@media (max-height: 500px) {
+  .ring-stage.is-flat .ring-cover {
+    left: auto;
+    top: 84px;
+    width: min(50vw, (100svh - 180px) * 1.9);
+  }
+  .ring-stage.is-flat .ring-cover :is(small, p) {
+    display: none;
+  }
+}

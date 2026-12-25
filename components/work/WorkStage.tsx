@@ -27,6 +27,8 @@ const RIGHT = "M4 12h16m-6-6 6 6-6 6";
 export function WorkStage() {
   /** Never wraps, so the ring always turns the short way round. */
   const [target, setTarget] = useState(0);
+  /** No 3D in this browser: the cover takes the ring's place. */
+  const [flat, setFlat] = useState(false);
   const current = at(target);
   const card = workCards[current];
 
@@ -73,10 +75,15 @@ export function WorkStage() {
         compact: window.matchMedia("(max-width: 760px), (max-height: 500px)").matches,
         fontFamily,
         onStep: step,
-        onLost: drop,
+        onLost: () => {
+          drop();
+          setFlat(true);
+        },
       });
+      setFlat(false);
     })().catch(() => {
-      // No WebGL (or the file did not load): the page works without the canvas.
+      // No WebGL (or the file did not load): show the cover large instead.
+      if (!cancelled) setFlat(true);
     });
     return () => {
       cancelled = true;
@@ -108,7 +115,7 @@ export function WorkStage() {
   }, [setPage]);
 
   return (
-    <section ref={stageRef} className="ring-stage" aria-label="Projects">
+    <section ref={stageRef} className={`ring-stage${flat ? " is-flat" : ""}`} aria-label="Projects">
       {/* One layer per project colour: they crossfade with opacity only. */}
       <div aria-hidden="true" className="ring-colors">
         {workCards.map((c, i) => (
@@ -147,7 +154,7 @@ export function WorkStage() {
                 width={580}
                 height={305}
                 quality={90}
-                sizes="(min-width: 1440px) 18vw, 260px"
+                sizes={flat ? "(max-width: 1023px) 95vw, 50vw" : "(min-width: 1440px) 18vw, 260px"}
                 priority={i === 0}
                 draggable={false}
                 className={i === current ? "is-on" : ""}

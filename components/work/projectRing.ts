@@ -62,7 +62,11 @@ export function createProjectRing(options: Options): ProjectRing {
   const canvas = document.createElement("canvas");
   canvas.className = "ring-canvas";
   canvas.setAttribute("aria-hidden", "true");
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
+  // Asked for here rather than by three.js, which logs an error when it is unavailable.
+  const attributes: WebGLContextAttributes = { antialias: true, alpha: true };
+  const context = canvas.getContext("webgl2", attributes) ?? canvas.getContext("webgl", attributes);
+  if (!context) throw new Error("WebGL is not available");
+  const renderer = new WebGLRenderer({ canvas, context, ...attributes });
   stage.prepend(canvas);
   renderer.setPixelRatio(Math.min(compact ? 1.5 : 2, window.devicePixelRatio));
   renderer.shadowMap.enabled = true;
