@@ -329,9 +329,12 @@
     margin-left: auto;
   }
   @media (max-width: 350px) {
+    .ring-controls {
+      gap: 6px;
+    }
     .ring-controls a {
       gap: 8px;
-      padding-left: 16px;
+      padding-left: 14px;
     }
   }
   .work-list {
