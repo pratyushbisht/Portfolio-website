@@ -28,3 +28,6 @@ yarn-error.log*
 .claude/
 .DS_Store
 Thumbs.db
+
+# design previews, local only
+redesign-reference/

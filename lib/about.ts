@@ -1,75 +1,66 @@
-/** About page copy, taken from the existing Framer About page. */
+/** Roles, degrees and skills. Used by the About page and the Home "About me" section. */
 
-export const stats = [
-  { label: "Experience", value: "2+ years" },
-  { label: "Location", value: "West Lafayette" },
-  { label: "Origin", value: "India" },
-];
-
-export const bio = [
-  "I began my journey as a Computer Science undergrad, but my strengths leaned more toward understanding people than writing code.",
-  "I'm currently pursuing a Master's in UX Design at Purdue University, where I explore how design can make technology more meaningful and accessible.",
-];
-
-export type TimelineEntry = {
-  /** Rendered on two lines on wide screens: start / end. */
-  dates: [string, string?];
+export type Entry = {
+  dates: string;
+  title: string;
   org: string;
-  sub?: string;
   description: string;
 };
 
-export const education: TimelineEntry[] = [
+export const experience: Entry[] = [
   {
-    dates: ["Aug’25 –", "Present"],
-    org: "Purdue University, West Lafayette, United States of America",
-    sub: "Current GPA: 3.95/4",
+    dates: "Aug 2026 to present",
+    title: "Teaching Assistant and Project Owner",
+    org: "Purdue Polytechnic",
     description:
-      "Masters of Science, Computer Graphics Technology with concentration in UX Design",
+      "Supporting students through the full design process on client-sponsored projects, from research plans to design rationale.",
   },
   {
-    dates: ["2019 – 2023"],
-    org: "SRM Institute of Science & Technology, Chennai, India",
-    sub: "GPA: 3.644/4",
+    dates: "Dec 2023 to May 2025",
+    title: "Technology Consultant",
+    org: "Ernst and Young",
     description:
-      "Bachelor of Technology, Computer Science Engineering with a specialization in Information Technology",
+      "Evaluated product workflows across a banking platform, surfacing 100+ usability and functional issues in multi-step journeys.",
+  },
+  {
+    dates: "Mar to Sep 2023",
+    title: "UX/UI Intern",
+    org: "EmployWise",
+    description:
+      "Owned end-to-end design for HR product features and built a 40+ component Figma design system from scratch.",
+  },
+  {
+    dates: "Feb to Mar 2023",
+    title: "UI Designer Intern",
+    org: "Texla Culture",
+    description: "Ideation, wireframes, and prototypes for HRMS and LMS products at an early stage startup.",
+  },
+  {
+    dates: "Oct to Dec 2022",
+    title: "UI Designer Intern",
+    org: "KonnectNXT",
+    description: "UIs for HR tech microservices, plus work on the company website.",
   },
 ];
 
-export const experience: TimelineEntry[] = [
+export const education: Entry[] = [
   {
-    dates: ["Aug’26 –", "Present"],
-    org: "Teaching Assistant and Project Owner",
-    sub: "Purdue Polytechnic University",
-    description:
-      "Supporting students through the full design process on client-sponsored projects, reviewing research plans, critiquing wireframes, and coaching design rationale.",
+    dates: "Aug 2025 to present",
+    title: "MS, Computer Graphics Technology",
+    org: "Purdue University",
+    description: "Concentration in UX Design. Current GPA 3.95 out of 4.",
   },
   {
-    dates: ["Dec’23 –", "May’25"],
-    org: "Ernst and Young",
-    sub: "Technology Consultant (Product and UX evaluation)",
-    description:
-      "Evaluated product workflows across Morgan Stanley's banking platform, surfacing 100+ usability and functional issues in multi-step user journeys. Worked with product, engineering, and QA to turn findings into prioritized fixes.",
+    dates: "2019 to 2023",
+    title: "BTech, Computer Science Engineering",
+    org: "SRM Institute of Science and Technology",
+    description: "Specialization in Information Technology. GPA 3.644 out of 4.",
   },
-  {
-    dates: ["Mar’23 –", "Sep’23"],
-    org: "Global Groupware Solutions (EmployWise)",
-    sub: "UX/UI Intern",
-    description:
-      "Owned end-to-end design for HR product features, shipping pixel-perfect work with engineers. Built a 40+ component Figma design system from scratch and presented prototypes to prospective clients.",
-  },
-  {
-    dates: ["Feb’23 –", "Mar’23"],
-    org: "Texla Culture",
-    sub: "UI Designer Intern",
-    description:
-      "Part of the design team of an early stage startup. Contributed to ideation, wireframing, design, and prototyping of HRMS and LMS products. Contributed in designing the company's website.",
-  },
-  {
-    dates: ["Oct’22 –", "Dec’22"],
-    org: "KonnectNXT",
-    sub: "UI Designer Intern",
-    description:
-      "Contributed to ideation, wireframing, design, and prototyping UIs for various microservices of their product (HRTech). Contributed in designing the company's website.",
-  },
+];
+
+export const skills = [
+  "User Research",
+  "Interaction and Visual Design",
+  "High-Fidelity Prototyping",
+  "Design Systems",
 ];

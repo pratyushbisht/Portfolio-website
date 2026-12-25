@@ -1,14 +1,15 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
-import { Footer } from "@/components/Footer";
+import { Dock } from "@/components/dock/Dock";
+import { DockProvider } from "@/components/dock/DockContext";
 import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { BOOT_SCRIPT } from "@/lib/media";
 import "./globals.css";
 
 const sora = Sora({
   subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
   variable: "--font-sora",
 });
@@ -53,12 +54,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sora.variable}>
+    // The boot script sets a style and an attribute on <html> before React starts.
+    <html lang="en" className={sora.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body>
         <MotionProvider>
-          <Header />
-          {children}
-          <Footer />
+          <DockProvider>
+            <Header />
+            {children}
+            <Dock />
+          </DockProvider>
         </MotionProvider>
         {/* Cookie-free page views on Vercel; sends nothing in local dev. */}
         <Analytics />

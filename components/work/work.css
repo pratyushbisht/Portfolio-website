@@ -1,0 +1,380 @@
+/* Projects page: ring stage and plain list. */
+
+.ring-stage {
+  --edge: clamp(16px, 3.4vw, 56px);
+  --floor: clamp(20px, 5vh, 46px);
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  touch-action: pan-y;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ring-stage :is(h1, h2, h3),
+.work-list :is(h2, h3) {
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ring-stage :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.ring-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.ring-canvas:active {
+  cursor: grabbing;
+}
+.ring-colors > div,
+.ring-shades > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+.ring-colors > .is-on {
+  opacity: 1;
+}
+/* Fade behind the title so it stays readable over the floor. */
+.ring-shades > div {
+  inset: auto auto 0 0;
+  z-index: 2;
+  width: 34%;
+  height: 46%;
+  background: linear-gradient(0deg, var(--bg) 8%, transparent);
+  -webkit-mask: linear-gradient(90deg, #000 55%, transparent);
+  mask: linear-gradient(90deg, #000 55%, transparent);
+}
+.ring-shades > .is-on {
+  opacity: 0.72;
+}
+
+.ring-selection {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.ring-selection.is-on {
+  opacity: 1;
+}
+.ring-selection b {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  color: #a9caff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ring-selection i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: 2px solid var(--accent);
+}
+.ring-selection i:nth-of-type(1) { left: -6px; top: -6px; }
+.ring-selection i:nth-of-type(2) { right: -6px; top: -6px; }
+.ring-selection i:nth-of-type(3) { left: -6px; bottom: -6px; }
+.ring-selection i:nth-of-type(4) { right: -6px; bottom: -6px; }
+
+.ring-cover {
+  position: absolute;
+  right: var(--edge);
+  top: 100px;
+  z-index: 3;
+  width: clamp(200px, 18vw, 290px);
+}
+.ring-cover small {
+  display: block;
+  margin-bottom: 7px;
+  color: #d5dcf0;
+  font-size: 13px;
+}
+.ring-cover > div {
+  position: relative;
+  aspect-ratio: 1.9;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+.ring-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.ring-cover img.is-on {
+  opacity: 1;
+}
+.ring-cover p {
+  margin-top: 14px;
+  padding: 14px;
+  background: #ffd966;
+  color: #17191c;
+  font-size: 14px;
+  line-height: 1.35;
+  rotate: -1.6deg;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.33);
+}
+
+.ring-info {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--floor);
+  z-index: 3;
+  max-width: min(420px, 30vw);
+  pointer-events: none;
+}
+.ring-info small {
+  color: #e0e5f2;
+  font-size: 14px;
+}
+.ring-info h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(32px, 3.5vw, 52px);
+}
+.ring-info p {
+  color: #e0e5f2;
+}
+.ring-controls {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--floor);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ring-controls button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ring-controls svg {
+  width: 20px;
+}
+.ring-controls a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 7px 0 24px;
+  border-radius: 99px;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ring-controls a span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+}
+.ring-bars {
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(var(--floor) + 64px);
+  z-index: 3;
+  display: flex;
+}
+.ring-bars button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.ring-bars button::after {
+  content: "";
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.ring-bars button[aria-current]::after {
+  background: #fff;
+}
+@media (hover: hover) {
+  .ring-controls button:hover {
+    background: rgba(255, 255, 255, 0.13);
+  }
+}
+
+/* List */
+.work-list {
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(48px, 7vw, 96px) 20px 130px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.work-list h2 {
+  font-size: clamp(30px, 3.6vw, 46px);
+}
+.work-list > p {
+  margin: 12px 0 30px;
+  color: #b8b8b8;
+}
+.work-list a {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--pill-line);
+}
+.work-list img {
+  width: 150px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.work-list h3 {
+  font-size: 20px;
+}
+.work-list small {
+  color: #a8a8a8;
+  font-size: 13px;
+}
+.work-list a p {
+  color: #c0c0c0;
+  font-size: 15px;
+}
+.work-list svg {
+  width: 22px;
+}
+.work-list a:focus-visible h3 {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .work-list a:hover h3 {
+    color: var(--accent);
+  }
+}
+
+/* Narrower than 1440px the dock no longer fits between the title and the controls,
+   so both move up to sit above it. */
+@media (min-width: 760.02px) and (max-width: 1439.98px) and (min-height: 500.02px) {
+  .ring-stage {
+    --floor: 88px;
+  }
+}
+@media (min-width: 760.02px) and (max-width: 1023.98px) {
+  .ring-info {
+    max-width: 38vw;
+  }
+  .ring-cover {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ring-shades > div {
+    width: 100%;
+    height: 40%;
+    -webkit-mask: none;
+    mask: none;
+  }
+  .ring-cover,
+  .ring-bars {
+    display: none;
+  }
+  .ring-info {
+    right: 16px;
+    bottom: 92px;
+    max-width: none;
+  }
+  .ring-info h1 {
+    margin: 6px 0 8px;
+    font-size: 32px;
+  }
+  .ring-info p {
+    font-size: 15px;
+  }
+  .ring-controls {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+  }
+  .ring-controls a {
+    margin-left: auto;
+  }
+  @media (max-width: 350px) {
+    .ring-controls a {
+      gap: 8px;
+      padding-left: 16px;
+    }
+  }
+  .work-list {
+    padding-bottom: 64px;
+  }
+  .work-list a {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 4px 16px;
+  }
+  .work-list img {
+    grid-row: span 2;
+    width: 96px;
+    height: 64px;
+  }
+  .work-list svg {
+    display: none;
+  }
+}
+/* Sideways phones: no room for a cover, and a shorter stage. */
+@media (max-height: 500px) {
+  .ring-stage {
+    min-height: 340px;
+  }
+  .ring-bars,
+  .ring-cover {
+    display: none;
+  }
+  .ring-info {
+    max-width: 36vw;
+  }
+  .ring-info h1 {
+    margin: 4px 0 6px;
+    font-size: 26px;
+  }
+  .ring-info p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-colors > div,
+  .ring-shades > div,
+  .ring-selection {
+    transition: none;
+  }
+}

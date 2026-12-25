@@ -6,11 +6,7 @@ export const navLinks = [
   { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
 
-export type NavId = (typeof navLinks)[number]["id"];
-
 export const links = {
-  explore: "#work",
-  contact: "#contact",
   getInTouch: "/contact",
   allProjects: "/work",
   moreAboutMe: "/about",

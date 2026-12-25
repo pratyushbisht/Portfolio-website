@@ -1,7 +1,7 @@
 // One-time prep for the header mascot.
 // Turns white-on-black line art into white lines on real transparency, crops all
 // frames to one shared bounding box (so nothing jumps when frames swap), and
-// downscales to about 520px tall.
+// downscales to about 1040px tall (sharp at the board's largest zoom).
 //
 // It also writes a head-and-shoulders "bust" set for the header itself: the top
 // ~45% of the character (hair to chest, including the raised hand), cropped to one
@@ -10,7 +10,7 @@
 //
 // Usage: node scripts/prep-mascot.mjs [--dilate=3.2]
 // Input:  assets/mascot-src/{standing,wave-a,wave-b}.jpg
-// Output: public/mascot/{standing,wave-a,wave-b}.png        (full body, unused in UI)
+// Output: public/mascot/{standing,wave-a,wave-b}.png        (wave-a: Home hero and the back of the Contact badge)
 //         public/mascot/bust-{standing,wave-a,wave-b}.png
 //         lib/mascot-meta.json                               (bust size + head centre)
 
@@ -27,7 +27,7 @@ const FRAMES = ["standing", "wave-a", "wave-b"];
 const LOW = 40; // luminance at or below: fully transparent (kills JPEG noise on black)
 const HIGH = 200; // luminance at or above: fully opaque
 const PAD = 16;
-const TARGET_HEIGHT = 520;
+const TARGET_HEIGHT = 1040;
 /** Alpha below this is ignored when measuring the bounding box. */
 const BBOX_ALPHA = 24;
 

@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { preload } from "react-dom";
 import meta from "@/lib/mascot-meta.json";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
@@ -12,7 +11,7 @@ import { usePrefersReducedMotion } from "@/lib/hooks";
  * Header logo with a greeting: on hover (with intent), keyboard focus, or a one-time
  * auto-greeting per visit, the face logo is replaced in place by a head-and-shoulders
  * "mini me" that waves while the name fades out and a "Hi!" bubble appears.
- * Everything is absolutely positioned inside the existing logo slot, so the header
+ * Everything is absolutely positioned inside the existing logo slot, so the pill
  * never changes size. Frames come from `npm run prep:mascot` (bust-*.png).
  */
 
@@ -131,24 +130,23 @@ function useMascot() {
   return { open, bubble, frame, reduced, handlers };
 }
 
-/** The header's left cluster: face logo + "Pratyush", linking home, with the greeting. */
-export function MascotWordmark() {
+/** First link of the header's left pill: face logo + "Pratyush", linking home, with the greeting. */
+export function MascotWordmark({ current }: { current?: boolean }) {
   const { open, bubble, frame, reduced, handlers } = useMascot();
   const bubbleRef = useRef<HTMLSpanElement>(null);
   const [bubbleFits, setBubbleFits] = useState(true);
 
   // Warm the cache so the first wave never waits on decoding.
-  preload(FRAMES.standing, { as: "image" });
-  preload(FRAMES.a, { as: "image" });
-  preload(FRAMES.b, { as: "image" });
+  useEffect(() => {
+    for (const src of Object.values(FRAMES)) new window.Image().src = src;
+  }, []);
 
-  // Narrow phones: if the bubble would reach the menu button, let the bust wave alone.
+  // Narrow phones hide the name, so the bubble has no room: let the bust wave alone.
   useLayoutEffect(() => {
     if (!bubble) return;
     const b = bubbleRef.current?.getBoundingClientRect();
-    const menu = document.querySelector<HTMLElement>("[data-menu-button]");
-    const m = menu && menu.offsetParent !== null ? menu.getBoundingClientRect() : null;
-    setBubbleFits(!b || !m || b.right <= m.left - 8);
+    const next = document.querySelector("[data-after-mascot]")?.getBoundingClientRect();
+    setBubbleFits(!b || !next || b.right <= next.left);
   }, [bubble]);
 
   const fade = { transition: `opacity ${FADE}s ease` };
@@ -156,11 +154,12 @@ export function MascotWordmark() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-2 text-[length:var(--fs-brand)] font-medium text-text"
+      aria-label="Pratyush, home"
+      aria-current={current ? "page" : undefined}
       {...handlers}
     >
       {/* Logo slot: the face and the bust share this box; the bust overflows it on purpose. */}
-      <span className="relative block size-[clamp(22px,1.8vw,26px)] shrink-0">
+      <span className="relative block size-[30px] shrink-0">
         <Image
           src="/brand/face-mark.png"
           alt=""
@@ -226,7 +225,9 @@ export function MascotWordmark() {
       </span>
 
       {/* The name keeps its layout box while hidden, so nothing shifts. */}
-      <span style={{ ...fade, opacity: open ? 0 : 1 }}>Pratyush</span>
+      <span className="nav-name" style={{ ...fade, opacity: open ? 0 : 1 }}>
+        Pratyush
+      </span>
     </Link>
   );
 }

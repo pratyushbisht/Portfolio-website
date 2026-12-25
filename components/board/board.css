@@ -1,0 +1,497 @@
+/* Boards (Home and About). Sizes are in board units: the whole board is scaled to fit. */
+
+.bd-rail {
+  height: calc(var(--stops) * 110svh);
+}
+.bd-view {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.bd-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  /* First paint only (--board-scale comes from the boot script); the camera takes over. */
+  transform: translate(
+      calc(50vw - var(--cx) * var(--board-scale, 1) * 1px),
+      calc((100svh - 14px) / 2 - var(--cy) * var(--board-scale, 1) * 1px)
+    )
+    scale(var(--board-scale, 1));
+}
+.bd-dots {
+  position: absolute;
+  left: -4200px;
+  top: -2600px;
+  width: 9000px;
+  height: 6800px;
+  background: radial-gradient(#343434 1.7px, transparent 2.1px) 0 0/30px 30px;
+}
+.bd-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.bd-item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  translate: var(--dx, 0) var(--dy, 0);
+  rotate: var(--r, 0deg);
+}
+.bd-item :is(h1, h2, h3),
+.bd-section h2 {
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+/* Stickies come in groups; on the board the group itself has no box. */
+.bd-group {
+  display: contents;
+}
+
+.bd-section {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  background: var(--tint);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+}
+.bd-section h2 {
+  position: absolute;
+  left: 22px;
+  top: -46px;
+  padding: 5px 14px;
+  border-radius: 9px;
+  background: var(--line);
+  color: #0c0c0c;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.bd-wires {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.bd-wires path {
+  fill: none;
+  stroke: #626b7a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Buttons */
+.bd-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.bd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid #555;
+  border-radius: 99px;
+  background: #0c0c0c;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bd-btn.is-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+@media (hover: hover) {
+  .bd-btn:hover {
+    border-color: var(--accent);
+  }
+  .bd-btn.is-primary:hover {
+    background: #8dbaff;
+  }
+}
+.bd-view :focus-visible,
+.bd-overview:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Heroes */
+.bd-hero {
+  text-align: center;
+}
+.bd-hero h1 {
+  font-size: 70px;
+  line-height: 1.08;
+}
+.bd-hero em em {
+  color: var(--accent);
+}
+.bd-hero p {
+  max-width: 590px;
+  margin: 22px auto 0;
+  color: #c0c0c0;
+  font-size: 18px;
+}
+.bd-hero .bd-tag {
+  margin: 0 auto 16px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+}
+.bd-hero .bd-buttons {
+  justify-content: center;
+}
+.bd-hero.is-left {
+  text-align: left;
+}
+.bd-hero.is-left h1 {
+  font-size: 62px;
+}
+.bd-hero.is-left p {
+  margin: 20px 0 0;
+}
+.bd-hero.is-left .bd-buttons {
+  justify-content: flex-start;
+}
+.bd-mascot img {
+  width: 100%;
+}
+.bd-mascot span {
+  position: absolute;
+  left: 96%;
+  top: 2%;
+  padding: 7px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Case-study cards */
+.bd-card {
+  display: block;
+  overflow: hidden;
+  background: #1b1b1b;
+  border: 1px solid var(--pill-line);
+  border-radius: 16px;
+}
+@media (hover: hover) {
+  .bd-card:hover {
+    border-color: var(--accent);
+  }
+}
+.bd-card img {
+  width: 100%;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+}
+.bd-card div {
+  padding: 16px 18px 18px;
+}
+.bd-card h3 {
+  margin: 4px 0 8px;
+  font-size: 20px;
+}
+.bd-card small {
+  color: #b4b4b4;
+  font-size: 13px;
+}
+.bd-card p {
+  color: #cdcdcd;
+  font-size: 14px;
+}
+.bd-card span {
+  display: block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* About text, photo, roles */
+.bd-photo {
+  border: 9px solid #fff;
+  border-radius: 3px;
+  max-width: none;
+}
+.bd-text h2,
+.bd-text h3 {
+  font-size: 36px;
+}
+.bd-text p {
+  margin-top: 16px;
+  color: #cfcfcf;
+}
+.bd-text p + p {
+  margin-top: 12px;
+}
+.bd-text.is-small h3 {
+  font-size: 32px;
+}
+.bd-entry {
+  padding: 16px 20px 18px;
+  background: #1b1b1b;
+  border: 1px solid var(--pill-line);
+  border-top: 6px solid var(--k);
+  border-radius: 14px;
+}
+.bd-entry small {
+  color: #b4b4b4;
+  font-size: 13px;
+}
+.bd-entry h3 {
+  margin: 5px 0;
+  font-size: 20px;
+}
+.bd-entry b {
+  color: var(--k);
+  font-size: 15px;
+  font-weight: 500;
+}
+.bd-entry p {
+  margin-top: 8px;
+  color: #cdcdcd;
+  font-size: 14px;
+}
+.bd-dog {
+  display: block;
+  width: 250px;
+  margin-top: 34px;
+  animation: bd-bob 2.4s ease-in-out infinite;
+}
+@keyframes bd-bob {
+  50% {
+    transform: translateY(-7px) rotate(-1.5deg);
+  }
+}
+
+/* Testimonials */
+.bd-quote {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+.bd-quote > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 8px;
+  background: var(--c);
+  color: #111;
+  font-weight: 600;
+}
+.bd-quote > div {
+  padding: 22px 24px;
+  background: #242424;
+  border: 1px solid var(--pill-line);
+  border-radius: 20px 20px 20px 4px;
+}
+.bd-quote blockquote {
+  font-size: 20px;
+  line-height: 1.42;
+}
+.bd-quote figcaption {
+  margin-top: 12px;
+  color: #b4b4b4;
+  font-size: 14px;
+}
+
+/* Closing */
+.bd-closing h2 {
+  font-size: 52px;
+}
+.bd-closing p {
+  max-width: 600px;
+  margin-top: 20px;
+  color: #c8c8c8;
+  font-size: 18px;
+}
+.bd-closing .bd-foot {
+  margin-top: 26px;
+  color: #999;
+  font-size: 13px;
+}
+
+.bd-overview {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 40;
+  height: 56px;
+  padding: 0 18px;
+  background: var(--pill);
+  border: 1px solid var(--pill-line);
+  border-radius: 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .bd-overview:hover {
+    background: #2c2c2c;
+  }
+}
+@media (max-width: 1120px) {
+  .bd-overview {
+    bottom: 90px;
+  }
+}
+
+/* ---- Column layout: phones, small tablets, sideways phones (see lib/media.ts) ---- */
+@media (max-width: 1023.98px), (max-height: 500px) {
+  .bd-rail {
+    height: auto;
+    background: radial-gradient(#2f2f2f 1.4px, transparent 1.8px) 0 0/24px 24px;
+  }
+  .bd-view {
+    position: relative;
+    height: auto;
+    max-width: 680px;
+    margin-inline: auto;
+    padding: 92px 0 120px;
+    overflow: visible;
+    overflow-x: clip;
+  }
+  .bd-world {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+  .bd-dots,
+  .bd-wires,
+  .bd-layer,
+  .bd-overview,
+  .bd-world > .dock-stamp {
+    display: none;
+  }
+  .bd-item {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin: 0 16px 16px;
+  }
+  .bd-section {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 64px 16px 14px;
+    background: none;
+    border: 0;
+    scroll-margin-top: 84px;
+  }
+  .bd-section h2 {
+    position: static;
+    display: inline-block;
+  }
+  .bd-hero {
+    margin-top: 8px;
+    text-align: left;
+  }
+  .bd-hero h1,
+  .bd-hero.is-left h1 {
+    font-size: clamp(32px, 10.2vw, 56px);
+  }
+  .bd-hero p,
+  .bd-hero.is-left p {
+    margin: 16px 0 0;
+    font-size: 16px;
+  }
+  .bd-hero .bd-tag {
+    margin: 0 0 14px;
+  }
+  .bd-hero .bd-buttons {
+    justify-content: flex-start;
+  }
+  .bd-mascot {
+    width: 104px;
+    margin: 18px 16px 26px;
+  }
+  .bd-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: -4px 16px 34px;
+  }
+  .bd-group .bd-item {
+    margin: 0;
+  }
+  .bd-group .bd-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    min-height: 58px;
+  }
+  .bd-group .sticky-note {
+    min-height: 112px;
+    padding: 13px;
+    font-size: 14px;
+  }
+  .bd-photo {
+    width: min(62%, 320px);
+  }
+  .bd-photo.is-about {
+    width: min(46%, 240px);
+    margin-top: 6px;
+  }
+  .bd-text h2,
+  .bd-text h3 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+  .bd-quote blockquote {
+    font-size: 16px;
+  }
+  .bd-quote > div {
+    padding: 16px 18px;
+  }
+  .bd-dog {
+    width: 170px;
+    margin-top: 14px;
+  }
+  .bd-closing {
+    margin-top: 72px;
+    scroll-margin-top: 84px;
+  }
+  .bd-closing h2 {
+    font-size: 32px;
+  }
+  .bd-closing p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-dog {
+    animation: none;
+  }
+}
+
+/* Sideways phones: a smaller headline so it clears the dock. */
+@media (max-height: 500px) and (min-width: 600px) {
+  .bd-hero h1,
+  .bd-hero.is-left h1 {
+    font-size: 40px;
+  }
+}

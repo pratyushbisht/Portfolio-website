@@ -2,10 +2,10 @@
 
 import { motion } from "motion/react";
 import { ProjectBackdrop } from "@/components/motion/ProjectBackdrop";
-import { REVEAL_EASE } from "@/components/motion/RevealLine";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import type { ProjectScene } from "@/lib/projects";
 
+const REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
